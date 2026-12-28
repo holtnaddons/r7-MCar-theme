@@ -1,0 +1,95 @@
+{
+  "scope": "physical-address emulator-only cut candidate, no real pocket writes",
+  "input_sha256": "b3cdac025ea61521deb57ac7fc6ea6919b0475aaf0957f7852186050486b5777",
+  "sha256": "1f8be156aae332fcd9de7a0ca22eeb58e8c535091b309c967f016517ff2b6629",
+  "patches": [
+    {
+      "ui_nu_offset": "0x8324",
+      "file_offset": "0x98ac",
+      "physical": "0x80118ac",
+      "before": "2de9",
+      "after": "7047",
+      "reason": "stock arc meter entry"
+    },
+    {
+      "ui_nu_offset": "0x875c",
+      "file_offset": "0x9ce4",
+      "physical": "0x8011ce4",
+      "before": "70b5",
+      "after": "7047",
+      "reason": "stock arc meter alternate entry"
+    },
+    {
+      "ui_nu_offset": "0x91ec",
+      "file_offset": "0xa774",
+      "physical": "0x8012774",
+      "before": "f8b5",
+      "after": "7047",
+      "reason": "stock caret entry"
+    },
+    {
+      "ui_nu_offset": "0x5856",
+      "file_offset": "0x6dea",
+      "physical": "0x800edea",
+      "before": "08d0",
+      "after": "21e0",
+      "reason": "signal rows: skip to color restore"
+    },
+    {
+      "ui_nu_offset": "0x5858",
+      "file_offset": "0x6dec",
+      "physical": "0x800edec",
+      "before": "022c0ad0032c0fd000bf",
+      "after": "00bf00bf00bf00bf00bf",
+      "reason": "signal rows: suppress branch block"
+    },
+    {
+      "ui_nu_offset": "0x586a",
+      "file_offset": "0x6dfe",
+      "physical": "0x800edfe",
+      "before": "684600f06cfa10e0684600f068fa684600f0adfe09e0684600f061fa684600f0a6fe684600f0d1fe00bf00bf204600f0fafe",
+      "after": "00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf00bf",
+      "reason": "signal rows: suppress draw block"
+    },
+    {
+      "ui_nu_offset": "0x6fe4",
+      "file_offset": "0x856c",
+      "physical": "0x801056c",
+      "before": "01f040f9",
+      "after": "aff30080",
+      "reason": "stock frequency draw"
+    },
+    {
+      "ui_nu_offset": "0x349e",
+      "file_offset": "0x4b62",
+      "physical": "0x800cb62",
+      "before": "04f045fe",
+      "after": "aff30080",
+      "reason": "manual mute memory frequency"
+    },
+    {
+      "ui_nu_offset": "0x34b0",
+      "file_offset": "0x4b74",
+      "physical": "0x800cb74",
+      "before": "04f03cfe",
+      "after": "aff30080",
+      "reason": "manual mute memory frequency alternate"
+    },
+    {
+      "ui_nu_offset": "0x8f06",
+      "file_offset": "0xa48e",
+      "physical": "0x801248e",
+      "before": "00f07fff",
+      "after": "aff30080",
+      "reason": "stock home label flip"
+    },
+    {
+      "ui_nu_offset": "0x8f22",
+      "file_offset": "0xa4aa",
+      "physical": "0x80124aa",
+      "before": "00f071ff",
+      "after": "aff30080",
+      "reason": "stock home label flip alternate"
+    }
+  ]
+}

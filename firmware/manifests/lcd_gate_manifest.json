@@ -1,0 +1,42 @@
+{
+  "input": "b54e4c3d11a2c61ddd53f4fcad446cef4986af1f5a3317746cd7a8daf0862660",
+  "output": "9691becdef55f9c1d996a838038427dc8fe59d227f6f1e636d4dcac664a65ffb",
+  "hooks": [
+    {
+      "at": "0x8018f18",
+      "symbol": "lcd_x",
+      "expected": "15214ff0",
+      "replacement": "29f056b8"
+    },
+    {
+      "at": "0x8018f30",
+      "symbol": "lcd_x",
+      "expected": "15214ff0",
+      "replacement": "29f04ab8"
+    },
+    {
+      "at": "0x8018f48",
+      "symbol": "lcd_y",
+      "expected": "75214ff0",
+      "replacement": "29f046b8"
+    },
+    {
+      "at": "0x8018f60",
+      "symbol": "lcd_y",
+      "expected": "75214ff0",
+      "replacement": "29f03ab8"
+    },
+    {
+      "at": "0x8018ffc",
+      "symbol": "lcd_px",
+      "expected": "0112024a",
+      "replacement": "28f0f4bf"
+    },
+    {
+      "at": "0x801900c",
+      "symbol": "lcd_px",
+      "expected": "0112024a",
+      "replacement": "28f0ecbf"
+    }
+  ]
+}

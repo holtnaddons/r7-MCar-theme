@@ -1,0 +1,190 @@
+{
+  "stock_sha256": "6ee8a94d9f012e91d94240c716232342ecee4aa2893082d2c099c0c9f69d0427",
+  "input_sha256": "c6da351ae489fd1cf93f8fa800e1966bfcd6466e4b460967520f5f83f061348c",
+  "output_sha256": "ab8aa25bc6d4f38289d8d411db59a77ce4c50daece351e0ceeb3aeae8b039260",
+  "size": 297512,
+  "scope": "emulator only; no reclamation or visual changes",
+  "hooks": [
+    {
+      "name": "boot_anim",
+      "ui_nu_site": "0x505e",
+      "stui_site": "0x80065f2",
+      "original": "01f0b3fe",
+      "patched": "3bf0cbfb",
+      "destination": "0x8041d8c",
+      "kind": "BL"
+    },
+    {
+      "name": "my_alert",
+      "ui_nu_site": "0x7340",
+      "stui_site": "0x80088c8",
+      "original": "70b50446",
+      "patched": "38f0dcba",
+      "destination": "0x8040e84",
+      "kind": "B.W"
+    },
+    {
+      "name": "my_frame",
+      "ui_nu_site": "0x8ec2",
+      "stui_site": "0x800a44a",
+      "original": "00f07dfa",
+      "patched": "37f0aff8",
+      "destination": "0x80415ac",
+      "kind": "BL"
+    },
+    {
+      "name": "my_home",
+      "ui_nu_site": "0x8e60",
+      "stui_site": "0x800a3e8",
+      "original": "fff74aff",
+      "patched": "37f0cefd",
+      "destination": "0x8041f88",
+      "kind": "BL"
+    },
+    {
+      "name": "my_flag",
+      "ui_nu_site": "0x902e",
+      "stui_site": "0x800a5b6",
+      "original": "00f02ffd",
+      "patched": "37f00ff8",
+      "destination": "0x80415d8",
+      "kind": "BL"
+    },
+    {
+      "name": "my_tick",
+      "ui_nu_site": "0x9268",
+      "stui_site": "0x800a7f0",
+      "original": "10b51148",
+      "patched": "37f044bb",
+      "destination": "0x8041e7c",
+      "kind": "B.W"
+    },
+    {
+      "name": "my_spot",
+      "ui_nu_site": "0xfb36",
+      "stui_site": "0x8011236",
+      "original": "08708a48",
+      "patched": "30f061fd",
+      "destination": "0x8041cfc",
+      "kind": "BL"
+    },
+    {
+      "name": "my_fix",
+      "ui_nu_site": "0xfc56",
+      "stui_site": "0x8011356",
+      "original": "01204b49",
+      "patched": "30f001fd",
+      "destination": "0x8041d5c",
+      "kind": "BL"
+    },
+    {
+      "name": "my_state",
+      "ui_nu_site": "0x744a",
+      "stui_site": "0x80089d2",
+      "original": "00f0c9f9",
+      "patched": "38f08df9",
+      "destination": "0x8040cf0",
+      "kind": "BL"
+    },
+    {
+      "name": "my_scan",
+      "ui_nu_site": "0x58dc",
+      "stui_site": "0x8006e70",
+      "original": "2de9f843",
+      "patched": "39f006b9",
+      "destination": "0x8040080",
+      "kind": "B.W"
+    },
+    {
+      "name": "my_bg",
+      "ui_nu_site": "0x56dc",
+      "stui_site": "0x8006c70",
+      "original": "2de9f04f",
+      "patched": "3bf02ab8",
+      "destination": "0x8041cc8",
+      "kind": "B.W"
+    },
+    {
+      "name": "t_clr",
+      "ui_nu_site": "0x5bb4",
+      "stui_site": "0x8007144",
+      "original": "10b50020",
+      "patched": "3af062bf",
+      "destination": "0x804200c",
+      "kind": "B.W"
+    },
+    {
+      "name": "my_item",
+      "ui_nu_site": "0xc6d8",
+      "stui_site": "0x800dc60",
+      "original": "08b51449",
+      "patched": "33f0acbf",
+      "destination": "0x8041bbc",
+      "kind": "B.W"
+    },
+    {
+      "name": "t_menu",
+      "ui_nu_site": "0x97e6",
+      "stui_site": "0x800ad6e",
+      "original": "002f6ed0",
+      "patched": "37f057b9",
+      "destination": "0x8042020",
+      "kind": "B.W"
+    },
+    {
+      "name": "t_vol",
+      "ui_nu_site": "0x4750",
+      "stui_site": "0x8005dac",
+      "original": "60480068",
+      "patched": "3cf03eb9",
+      "destination": "0x804202c",
+      "kind": "B.W"
+    },
+    {
+      "name": "t_tvol",
+      "ui_nu_site": "0x40c0",
+      "stui_site": "0x8005724",
+      "original": "60480068",
+      "patched": "3cf08cbc",
+      "destination": "0x8042040",
+      "kind": "B.W"
+    },
+    {
+      "name": "t_left",
+      "ui_nu_site": "0x9668",
+      "stui_site": "0x800abf0",
+      "original": "70b50546",
+      "patched": "37f030ba",
+      "destination": "0x8042054",
+      "kind": "B.W"
+    },
+    {
+      "name": "my_scan",
+      "ui_nu_site": "0x91ca",
+      "stui_site": "0x800a752",
+      "original": "fdf783fa",
+      "patched": "35f095fc",
+      "destination": "0x8040080",
+      "kind": "BL"
+    },
+    {
+      "name": "boot_wait",
+      "ui_nu_site": "0x50d6",
+      "stui_site": "0x800666a",
+      "original": "0af001fb",
+      "patched": "39f0c9fc",
+      "destination": "0x8040000",
+      "kind": "BL"
+    },
+    {
+      "name": "t_del",
+      "ui_nu_site": "0x30c8",
+      "stui_site": "0x80047bc",
+      "original": "fff75efe",
+      "patched": "3df0f8b9",
+      "destination": "0x8041bb0",
+      "kind": "B.W"
+    }
+  ],
+  "corrected_delete_resume": "0x08004832"
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R7 M4 Theme — Firmware source</title>
+<style>
+  body{margin:0;background:#0a0d12;color:#e9eef5;font:17px/1.55 system-ui,sans-serif}
+  .mbar{height:6px;background:linear-gradient(90deg,#2e6cf6 0 33%,#0b3aa0 33% 66%,#e3283a 66% 100%)}
+  main{max-width:780px;margin:auto;padding:24px 18px 60px}
+  h1{font-size:24px} a{color:#5aa0ff} li{margin:6px 0} code{background:#0b1016;padding:1px 6px;border-radius:5px;font-size:14px}
+  .muted{color:#9aa7b6}
+</style>
+<div class="mbar"></div>
+<main>
+  <h1>Firmware source</h1>
+  <p><a href="../">← back</a> · Read <a href="BUILD.md">BUILD.md</a> for the full pipeline and the hard-won details (correct base, two-region packing, LCD redirects, the self-test boot patch).</p>
+  <ul>
+    <li><a href="theme/shark_stui.c">theme/shark_stui.c</a> — the STUI theme painter + hooks</li>
+    <li><a href="theme/assets.h">theme/assets.h</a>, <a href="theme/v259_clear_font.h">v259_clear_font.h</a> — fonts, palette, badge, car</li>
+    <li><a href="build/l_split.ld">build/l_split.ld</a> — two-region linker script (skips the live gap)</li>
+    <li><a href="build/build_final.py">build/build_final.py</a> — container builder (hooks, cuts, LCD, version)</li>
+    <li><a href="manifests/hook_manifest.json">manifests/</a> — hook / cut / LCD-gate / base-audit data</li>
+  </ul>
+  <p class="muted">The ui_nu painter is built on the <a href="https://github.com/shimbimmy/uniden-r7-jet-firmware">SHIMRADAR JET</a> base (MIT). You supply your own Uniden 1.53 file; it is not included here.</p>
+</main>
+</html>
