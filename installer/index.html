@@ -56,17 +56,6 @@
   </section>
 
   <section class="step">
-    <h2>Hardware version</h2>
-    <div class="panel">
-      <select id="hw">
-        <option value="r7_010h" selected>Uniden R7 — rev 1.1.1 (verified)</option>
-        <option value="other" disabled>Other R7 hardware revisions — needs a board dump</option>
-      </select>
-      <p class="muted" style="margin-top:8px">Only the verified revision produces a tested build. Other R7 revisions can wire the display differently (that’s why some themes don’t run on this board) — generating for them without a dump from that board risks a bad flash, so they’re added once a dump is available.</p>
-    </div>
-  </section>
-
-  <section class="step">
     <h2>Choose your car model</h2>
     <div class="panel">
       <select id="model">
@@ -96,6 +85,10 @@
         <input type="number" id="ver" min="1" max="1023" value="1020">
         <span class="muted">Must be higher than what’s on your detector now (max 1023).</span>
       </div>
+      <label style="display:flex;gap:10px;align-items:flex-start;margin-top:16px;cursor:pointer">
+        <input type="checkbox" id="althw" style="width:auto;margin-top:5px">
+        <span>Standard build came up <b>blank or garbled</b>? Tick this to rebuild for the <b>other R7 LCD wiring</b> and try again. Leave it unticked for the normal build.</span>
+      </label>
       <div style="margin-top:16px"><button id="go" disabled>Generate firmware</button></div>
       <div id="log"></div>
     </div>
@@ -167,6 +160,14 @@ async function modelBadge(name){
   if(!BADGE_CACHE){ const all=await gunzip(b64ToBytes(BADGES)); BADGE_CACHE=MODEL_ORDER.map((_,i)=>all.subarray(i*BLEN,(i+1)*BLEN)); }
   return BADGE_CACHE[MODEL_ORDER.indexOf(name)];
 }
+// alternate R7 LCD wiring: move the display DATA port 0x60010000 -> 0x60000001 (12 literal-pool slots, same offsets on every base)
+const LCD_OFFS=[0x18ee8,0x18f00,0x18f2c,0x18f44,0x18f5c,0x18f74,0x19008,0x19018,0x2c604,0x2cb40,0x2cd3c,0x2cd54];
+function swapLcdPort(buf){
+  let n=0;
+  for(const off of LCD_OFFS){ const o=STUI_OFF+off; const g=decGroup([buf[o],buf[o+1],buf[o+2],buf[o+3]]);
+    if(g[0]===0x00&&g[1]===0x00&&g[2]===0x01&&g[3]===0x60){ const e=encGroup([0x01,0x00,0x00,0x60]); buf[o]=e[0];buf[o+1]=e[1];buf[o+2]=e[2];buf[o+3]=e[3]; n++; } }
+  return n;
+}
 
 // --- file loading ---
 async function loadFile(f){
@@ -208,8 +209,10 @@ async function generate(){
     if(isM2 && boot==="stable") log("M2 has its own front end and is Ignition-only for now — building M2 Ignition.","warn");
     if(model==="M2 Comp") log("The M2 build ships the “M2” badge; the M2 Competition badge isn’t available yet.","warn");
     if(!isM2 && boot==="ignition" && model!=="M4 Comp") log(`The M4 Ignition boot keeps the M4 badge — pick Classic for the ${model} badge.`,"warn");
+    const altHw=$("#althw").checked;
+    if(altHw){ const n=swapLcdPort(out); log(`✓ Built for the alternate LCD wiring (${n} port writes moved).`,"warn"); }
     log("✓ Firmware built. Saving…","ok");
-    const name=`R7_M4_${model.replace(/\s/g,"")}_${isM2||boot==="ignition"?"ign":"classic"}_v${ver}.bin`;
+    const name=`R7_M4_${model.replace(/\s/g,"")}_${isM2||boot==="ignition"?"ign":"classic"}${altHw?"_altHW":""}_v${ver}.bin`;
     await saveFile(name, out);
     log(`Saved ${name}. Flash it with the R7 updater (needs version > what’s on the detector).`,"");
   }catch(e){ log("✗ "+e.message,"err"); }
