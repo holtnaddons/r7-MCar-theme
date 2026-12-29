@@ -1,4 +1,4 @@
-# R7 M4 Theme
+# R7 M-Car
 
 A clean, minimal **“M4” HUD** for the **Uniden R7** radar detector. Speed, time,
 mode and a tidy rounded alert card on the home screen, with an M4 car that fades
